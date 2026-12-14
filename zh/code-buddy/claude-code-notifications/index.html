@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Code 等待授权或任务完成时怎么提醒（Mac 通知设置）</title>
+    <meta
+      name="description"
+      content="在 Mac 上让 Claude Code 需要你批准权限或跑完任务时提醒你的两种方法：在 ~/.claude/settings.json 里加 Notification 和 Stop 钩子（附可直接复制的 JSON），或者用菜单栏状态小工具同时看 Claude Code、Codex、Grok、Cursor。"
+    />
+    <meta name="author" content="Tony" />
+    <meta name="robots" content="index, follow, max-snippet:-1" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://tokendance.life/zh/code-buddy/claude-code-notifications/" />
+    <link rel="alternate" hreflang="en" href="https://tokendance.life/code-buddy/claude-code-notifications/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://tokendance.life/zh/code-buddy/claude-code-notifications/" />
+    <link rel="alternate" hreflang="x-default" href="https://tokendance.life/code-buddy/claude-code-notifications/" />
+    <link rel="icon" type="image/svg+xml" href="/assets/apps/code-buddy-icon.svg?v=20261103b" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261022b" />
+    <link rel="stylesheet" href="/styles.css?v=20261125a" />
+    <link rel="stylesheet" href="/code-buddy/guide.css?v=20261214a" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="TokenDance" />
+    <meta property="og:url" content="https://tokendance.life/zh/code-buddy/claude-code-notifications/" />
+    <meta property="og:title" content="Claude Code 等待授权或任务完成时怎么提醒（Mac）" />
+    <meta property="og:description" content="复制即用的钩子配置：Claude Code 要权限、跑完一轮时弹 Mac 通知；再加一张菜单栏小脸，一眼看清状态。" />
+    <meta property="og:image" content="https://tokendance.life/assets/og-tokendance.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="article:modified_time" content="2026-12-14" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Claude Code 等待授权或任务完成时怎么提醒（Mac）" />
+    <meta name="twitter:description" content="复制即用的钩子配置：Claude Code 要权限、跑完一轮时弹 Mac 通知；再加一张菜单栏小脸，一眼看清状态。" />
+    <meta name="twitter:image" content="https://tokendance.life/assets/og-tokendance.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://tokendance.life/#organization",
+            "name": "TokenDance",
+            "url": "https://tokendance.life/",
+            "email": "tonybingpoon@gmail.com"
+          },
+          {
+            "@type": "TechArticle",
+            "@id": "https://tokendance.life/zh/code-buddy/claude-code-notifications/#article",
+            "headline": "Claude Code 等待授权或任务完成时，怎么在 Mac 上收到提醒",
+            "description": "用 Notification 和 Stop 钩子在 Claude Code 请求权限、回复结束时弹出 macOS 通知，或者用 Code Buddy 在菜单栏随时看各个 AI 编程助手的状态。",
+            "url": "https://tokendance.life/zh/code-buddy/claude-code-notifications/",
+            "mainEntityOfPage": "https://tokendance.life/zh/code-buddy/claude-code-notifications/",
+            "inLanguage": "zh-CN",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": { "@type": "Person", "name": "Tony", "url": "https://tokendance.life/zh/" },
+            "publisher": { "@id": "https://tokendance.life/#organization" },
+            "about": [
+              { "@type": "Thing", "name": "Claude Code" },
+              { "@id": "https://tokendance.life/code-buddy/#app" }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "TokenDance", "item": "https://tokendance.life/zh/" },
+              { "@type": "ListItem", "position": 2, "name": "Code Buddy", "item": "https://tokendance.life/zh/code-buddy/" },
+              { "@type": "ListItem", "position": 3, "name": "Claude Code 通知提醒", "item": "https://tokendance.life/zh/code-buddy/claude-code-notifications/" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://tokendance.life/zh/code-buddy/claude-code-notifications/#faq",
+            "inLanguage": "zh-CN",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Claude Code 需要授权时怎么弹通知？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "在 ~/.claude/settings.json 里加一个 Notification 钩子，命令写 osascript -e 'display notification \"Claude Code needs your attention\" with title \"Claude Code\"'。Claude Code 在等你批准权限（permission_prompt）或回复后空闲约一分钟（idle_prompt）时会触发 Notification 事件。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Claude Code 跑完任务怎么提醒我？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "在 ~/.claude/settings.json 里加一个 Stop 钩子。每次 Claude 回复结束都会运行它，可以弹 osascript 通知，或者用 afplay /System/Library/Sounds/Glass.aiff 播一声提示音。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "osascript 通知为什么不弹？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "osascript 的通知是以“脚本编辑器”的名义发出的。先在终端运行一次 osascript -e 'display notification \"test\"'，再到 系统设置 > 通知 > 脚本编辑器 里打开“允许通知”。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "不配置钩子能不能知道 Claude Code 在等我？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以。Code Buddy 是免费的 Mac 菜单栏 App，读取 Claude Code 在本机的会话文件，出现权限请求时小脸变成“等你”，一轮结束变成“完成”。它也支持 Codex、Grok 和 Cursor，离线运行，只需授权读取 ~/.claude。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/zh/">
+          <img src="/favicon.svg?v=20261022b" width="22" height="22" alt="" />TokenDance
+        </a>
+        <a class="lang" href="/code-buddy/claude-code-notifications/" hreflang="en" lang="en">EN</a>
+      </div>
+    </header>
+
+    <main id="main" class="wrap doc">
+      <p class="doc-eyebrow"><a href="/zh/code-buddy/">Code Buddy</a> · 教程</p>
+      <h1>Claude Code 等你授权或跑完了，怎么第一时间知道</h1>
+      <p class="doc-meta">适用于 macOS 上的 Claude Code · 更新于 2026 年 12 月 14 日</p>
+
+      <div class="guide-answer">
+        <p><strong>简单说：</strong>在 Mac 上有两种办法，让你不用一直盯着终端。</p>
+        <ol>
+          <li><strong>钩子（Claude Code 自带，免费）：</strong>在 <code>~/.claude/settings.json</code> 里加 <code>Notification</code> 和 <code>Stop</code> 两个钩子，用 <code>osascript</code> 弹通知。Claude 要权限、回复结束时都会提醒你。</li>
+          <li><strong>菜单栏状态小工具：</strong><a href="/zh/code-buddy/">Code Buddy</a> 在菜单栏放一张小脸，Claude Code、Codex、Grok、Cursor 在等你或做完了，小脸会立刻变，不用任何配置。</li>
+        </ol>
+      </div>
+
+      <h2 id="hooks">方法一：在 settings.json 里加 Notification 钩子</h2>
+      <p>
+        Claude Code 在等待你输入或批准权限时会触发 <code>Notification</code> 事件。钩子就是 Claude Code 在这个时刻替你运行的一条 shell 命令。
+        打开 <code>~/.claude/settings.json</code>（没有就新建），加入：
+      </p>
+<pre><code>{
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"Claude Code needs your attention\" with title \"Claude Code\"'"
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+      <p>如果文件里已经有 <code>hooks</code>，把 <code>Notification</code> 加在已有事件旁边，不要整个覆盖。新开的会话才会生效。</p>
+
+      <h3>只在需要授权时提醒</h3>
+      <p><code>matcher</code> 按通知类型过滤，留空表示全部。最常用的两种：</p>
+      <div class="guide-table-wrap">
+        <table>
+          <thead><tr><th>matcher</th><th>什么时候触发</th></tr></thead>
+          <tbody>
+            <tr><td><code>permission_prompt</code></td><td>Claude 要调用工具，需要你批准</td></tr>
+            <tr><td><code>idle_prompt</code></td><td>Claude 回复完约 60 秒，你还没输入</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>写成 <code>"matcher": "permission_prompt"</code>，就只在权限请求卡住 agent 时提醒你。</p>
+
+      <h3>一轮结束马上提醒</h3>
+      <p><code>idle_prompt</code> 要等一分钟左右。想在 Claude 停下的那一刻就知道，再加一个 <code>Stop</code> 钩子，每次回复结束都会运行：</p>
+<pre><code>{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Glass.aiff"
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+      <p>想看横幅而不是听声音，把命令换成上面那条 <code>osascript</code> 就行。</p>
+
+      <h3>通知没有弹出来</h3>
+      <p><code>osascript</code> 的通知是以系统自带的“脚本编辑器”名义发出的，macOS 不会主动问你要不要允许。先在终端运行一次：</p>
+<pre><code>osascript -e 'display notification "test"'</code></pre>
+      <p>然后打开 <strong>系统设置 → 通知 → 脚本编辑器</strong>，打开 <strong>允许通知</strong>，再运行一次确认。</p>
+
+      <h2 id="menu-bar">方法二：菜单栏上的状态小脸</h2>
+      <p>
+        通知容易错过、容易被划掉，而且 agent 还在干活的时候它什么也不说。<a href="/zh/code-buddy/">Code Buddy</a> 是一个免费的 Mac 菜单栏 App，把状态一直摆在眼前：
+        agent 干活时小脸在忙，<em>等你批准</em>时它看着你，<em>做完了</em>它笑。
+      </p>
+      <ul>
+        <li>支持 Claude Code（终端、桌面 App、VS Code 插件）、Codex、Grok 和 Cursor。</li>
+        <li>同时开好几个 agent 时，小脸显示最需要你的那个，面板里列出每个会话。</li>
+        <li>不用配钩子：新版 Claude Code 会把权限请求写进自己的会话文件，Code Buddy 几秒内就能看到。想要即时提醒，可以打开<a href="/zh/code-buddy/#help">精确状态</a>。</li>
+        <li>只读、离线：没有网络权限，不收集任何数据。</li>
+      </ul>
+      <div class="doc-cta">
+        <a class="btn btn-dark" href="https://apps.apple.com/app/code-buddy-agent-status/id6825784479" rel="noopener" target="_blank">在 Mac App Store 免费下载</a>
+        <span>需要 macOS 14 或更高版本</span>
+      </div>
+
+      <h2 id="compare">选哪种？</h2>
+      <div class="guide-table-wrap">
+        <table>
+          <thead><tr><th></th><th>钩子 + osascript</th><th>Code Buddy</th></tr></thead>
+          <tbody>
+            <tr><td>设置</td><td>改 settings.json，允许脚本编辑器通知</td><td>安装，授权读取 <code>~/.claude</code></td></tr>
+            <tr><td>等你授权</td><td>弹横幅（<code>permission_prompt</code>）</td><td>小脸变成“等你”</td></tr>
+            <tr><td>一轮结束</td><td>提示音或横幅（<code>Stop</code>）</td><td>小脸变成“完成”</td></tr>
+            <tr><td>还在干活吗？</td><td>看不出来</td><td>随时可见</td></tr>
+            <tr><td>Codex、Grok、Cursor</td><td>只管 Claude Code</td><td>四个都支持</td></tr>
+            <tr><td>token 用量和花费</td><td>没有</td><td>有，见<a href="/zh/code-buddy/claude-code-usage/">用量教程</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>两种也可以一起用：在别的 App 里时靠 <code>permission_prompt</code> 横幅，其余时间瞄一眼菜单栏。</p>
+
+      <h2 id="faq">常见问题</h2>
+      <h3>VS Code 插件里钩子也生效吗？</h3>
+      <p>钩子写在 <code>~/.claude/settings.json</code>，这是 Claude Code 在你 Mac 上读取的用户设置，所以不只终端，它在这台 Mac 上跑的会话都会用到。</p>
+
+      <h3>Codex 怎么办？</h3>
+      <p>Codex 可以在 <code>~/.codex/config.toml</code> 里用 <code>notify</code> 指定一轮结束时运行的程序。Code Buddy 不用配置就能显示 Codex 的干活、等你、完成状态。</p>
+
+      <h3>钩子会联网吗？</h3>
+      <p>只看你写的命令。<code>osascript</code> 和 <code>afplay</code> 都只在本机运行。</p>
+
+      <div class="guide-related">
+        <h2>相关阅读</h2>
+        <ul>
+          <li><a href="/zh/code-buddy/claude-code-usage/">怎么查看 Claude Code 和 Codex 的 token 用量、花费和额度</a></li>
+          <li><a href="/zh/code-buddy/">Code Buddy：在 Mac 菜单栏看 AI 编程助手的状态</a></li>
+          <li><a href="https://code.claude.com/docs/en/hooks-guide" rel="noopener">Claude Code 官方文档：用钩子自动化</a></li>
+        </ul>
+      </div>
+
+      <p class="doc-fine">
+        Code Buddy 由独立开发者制作，与 Anthropic、OpenAI、xAI、Anysphere 没有关联。Claude Code 是 Anthropic 的商标，Codex 是 OpenAI 的商标，Grok 是 xAI 的商标，Cursor 是 Anysphere 的商标。
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="wordmark" aria-label="TokenDance">TokenDance</p>
+        <div class="footer-row">
+          <span>© 2026 TokenDance · Tony</span>
+          <span><a href="/zh/code-buddy/">Code Buddy</a> · <a href="/zh/code-buddy/claude-code-usage/">用量教程</a> · <a href="mailto:tonybingpoon@gmail.com">tonybingpoon@gmail.com</a></span>
+        </div>
+      </div>
+    </footer>
+    <script src="/analytics.js?v=20261022"></script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b91ff1dcc4a41f580444839873ea623"}'></script>
+  </body>
+</html>

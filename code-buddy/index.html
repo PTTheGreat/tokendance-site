@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Code Buddy – Agent Status: see Claude Code, Codex, Grok and Cursor in your Mac menu bar</title>
+    <title>Code Buddy – Agent Status: Claude Code &amp; Codex in your Mac menu bar</title>
     <meta
       name="description"
       content="Code Buddy is a free Mac menu bar app that shows whether your AI coding agents (Claude Code, Codex, Grok, Cursor) are working, waiting for your approval or done, and tracks token usage and spend. Runs on your Mac, offline."
@@ -81,6 +81,7 @@
           {
             "@type": "WebPage",
             "@id": "https://tokendance.life/code-buddy/",
+            "dateModified": "2026-12-14",
             "url": "https://tokendance.life/code-buddy/",
             "name": "Code Buddy – Agent Status: see Claude Code, Codex, Grok and Cursor in your Mac menu bar",
             "inLanguage": "en",
@@ -113,6 +114,30 @@
             "@id": "https://tokendance.life/code-buddy/#faq",
             "inLanguage": "en",
             "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Code Buddy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Code Buddy (Code Buddy – Agent Status) is a free Mac menu bar app for people who use AI coding agents. A small face shows whether Claude Code, Codex, Grok or Cursor is working, waiting for your approval or done, and the panel shows token usage, estimated spend, context use and Codex's remaining limits. It reads local session logs and has no network access."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Code Buddy free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Code Buddy is free on the Mac App Store, with no account and no ads. It needs macOS 14 or later."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Code Buddy made by Anthropic or OpenAI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Code Buddy is made by an independent developer and is not affiliated with Anthropic, OpenAI, xAI or Anysphere. It works with Claude Code, Codex, Grok and Cursor by reading the session files they write on your Mac."
+                }
+              },
               {
                 "@type": "Question",
                 "name": "The panel shows no numbers",
@@ -179,7 +204,7 @@
 
       <section class="cb-section" id="how" aria-labelledby="how-h">
         <div class="cb-wrap">
-          <div class="cb-head cb-reveal"><p class="kicker">How it works</p><h2 id="how-h">When it needs you, it looks at you.</h2><p>Stop babysitting the terminal. Code Buddy reads your agent’s session logs and changes its face the moment something happens. Glance up, and you know whether to switch back.</p></div>
+          <div class="cb-head cb-reveal"><p class="kicker">How it works</p><h2 id="how-h">When it needs you, it looks at you.</h2><p>Stop babysitting the terminal. Code Buddy reads your agent’s session logs and changes its face the moment something happens. Glance up, and you know whether to switch back. <a href="/code-buddy/claude-code-notifications/">Prefer notifications?</a></p></div>
           <div class="cb-split cb-reveal" id="cb-turn" aria-hidden="true">
             <div class="cb-card cb-term"><div class="cb-term-bar"><span></span><span></span><span></span></div><ol></ol></div>
             <div class="cb-card cb-watch"><svg class="face" viewBox="0 0 200 200" aria-hidden="true"></svg><p></p></div>
@@ -222,7 +247,7 @@
 
       <section class="cb-section" id="usage" aria-labelledby="usage-h">
         <div class="cb-wrap">
-          <div class="cb-head cb-reveal"><p class="kicker">Usage and spend</p><h2 id="usage-h">Know what your agents cost.</h2><p>Spend, tokens, requests and cache hits for today, 7 days and 30 days, split by tool. Spend is estimated from public API prices, so treat it as a guide, not a bill.</p></div>
+          <div class="cb-head cb-reveal"><p class="kicker">Usage and spend</p><h2 id="usage-h">Know what your agents cost.</h2><p>Spend, tokens, requests and cache hits for today, 7 days and 30 days, split by tool. Spend is estimated from public API prices, so treat it as a guide, not a bill. <a href="/code-buddy/claude-code-usage/">Other ways to check usage</a>.</p></div>
           <div class="cb-split cb-reveal">
             <div class="cb-card cb-usage" id="cb-usage" aria-hidden="true">
               <div class="cb-tabs"><span class="on">Today</span><span>7 days</span><span>30 days</span></div>
@@ -316,6 +341,19 @@
           </ul>
 
           <h2>Common questions</h2>
+          <h3>What is Code Buddy?</h3>
+          <p>
+            Code Buddy (Code Buddy – Agent Status on the App Store) is a free Mac menu bar app for people who use AI coding agents. A small face shows
+            whether Claude Code, Codex, Grok or Cursor is working, waiting for your approval or done, and the panel shows token usage, estimated spend,
+            context use and Codex's remaining limits. It reads local session logs and has no network access.
+          </p>
+
+          <h3>Is it free?</h3>
+          <p>Yes. It is free on the Mac App Store, with no account and no ads.</p>
+
+          <h3>Is it made by Anthropic or OpenAI?</h3>
+          <p>No. It is made by an independent developer and works with these tools by reading the session files they write on your Mac.</p>
+
           <h3>The panel shows no numbers</h3>
           <p>
             Usage comes from the session logs Claude Code and Codex write on your Mac. In Settings → Data Sources, check
@@ -362,6 +400,12 @@
             Status, turn it off as above first, then delete the <code>~/.claude/buddy</code> folder.
           </p>
 
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="/code-buddy/claude-code-notifications/">How to get notified when Claude Code needs approval or is done</a></li>
+            <li><a href="/code-buddy/claude-code-usage/">How to check Claude Code and Codex token usage, cost and limits</a></li>
+          </ul>
+
           <h2>Privacy</h2>
           <p>Code Buddy collects no data and has no network access. See the <a href="/code-buddy/privacy.html">privacy policy</a>.</p>
 
@@ -382,7 +426,7 @@
         <p class="wordmark" aria-label="TokenDance">TokenDance</p>
         <div class="footer-row">
           <span>© 2026 TokenDance · Tony</span>
-          <span><a href="/code-buddy/privacy.html">Code Buddy Privacy Policy</a> · <a href="mailto:tonybingpoon@gmail.com">tonybingpoon@gmail.com</a></span>
+          <span><a href="/code-buddy/claude-code-notifications/">Claude Code notifications</a> · <a href="/code-buddy/claude-code-usage/">Usage and cost guide</a> · <a href="/code-buddy/privacy.html">Code Buddy Privacy Policy</a> · <a href="mailto:tonybingpoon@gmail.com">tonybingpoon@gmail.com</a></span>
         </div>
       </div>
     </footer>
