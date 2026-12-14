@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to check Claude Code and Codex token usage, cost and limits</title>
+    <meta
+      name="description"
+      content="Where to see Claude Code token usage and estimated cost (/usage, status line), Codex's 5-hour and weekly limits (/status), and daily or monthly totals across sessions on a Mac, including a menu bar tracker."
+    />
+    <meta name="author" content="Tony" />
+    <meta name="robots" content="index, follow, max-snippet:-1" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://tokendance.life/code-buddy/claude-code-usage/" />
+    <link rel="alternate" hreflang="en" href="https://tokendance.life/code-buddy/claude-code-usage/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://tokendance.life/zh/code-buddy/claude-code-usage/" />
+    <link rel="alternate" hreflang="x-default" href="https://tokendance.life/code-buddy/claude-code-usage/" />
+    <link rel="icon" type="image/svg+xml" href="/assets/apps/code-buddy-icon.svg?v=20261103b" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261022b" />
+    <link rel="stylesheet" href="/styles.css?v=20261125a" />
+    <link rel="stylesheet" href="/code-buddy/guide.css?v=20261214a" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="TokenDance" />
+    <meta property="og:url" content="https://tokendance.life/code-buddy/claude-code-usage/" />
+    <meta property="og:title" content="How to check Claude Code and Codex token usage, cost and limits" />
+    <meta property="og:description" content="/usage, /status, the status line, and a menu bar tracker for today, 7 and 30 days of AI coding spend on your Mac." />
+    <meta property="og:image" content="https://tokendance.life/assets/og-tokendance.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="article:modified_time" content="2026-12-14" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to check Claude Code and Codex token usage, cost and limits" />
+    <meta name="twitter:description" content="/usage, /status, the status line, and a menu bar tracker for today, 7 and 30 days of AI coding spend on your Mac." />
+    <meta name="twitter:image" content="https://tokendance.life/assets/og-tokendance.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://tokendance.life/#organization",
+            "name": "TokenDance",
+            "url": "https://tokendance.life/",
+            "email": "tonybingpoon@gmail.com"
+          },
+          {
+            "@type": "TechArticle",
+            "@id": "https://tokendance.life/code-buddy/claude-code-usage/#article",
+            "headline": "How to check Claude Code and Codex token usage, cost and limits",
+            "description": "Check Claude Code token usage and estimated cost with /usage and the status line, Codex limits with /status, and daily, 7-day and 30-day totals across sessions with a menu bar tracker.",
+            "url": "https://tokendance.life/code-buddy/claude-code-usage/",
+            "mainEntityOfPage": "https://tokendance.life/code-buddy/claude-code-usage/",
+            "inLanguage": "en",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": { "@type": "Person", "name": "Tony", "url": "https://tokendance.life/" },
+            "publisher": { "@id": "https://tokendance.life/#organization" },
+            "about": [
+              { "@type": "Thing", "name": "Claude Code" },
+              { "@type": "Thing", "name": "Codex" },
+              { "@id": "https://tokendance.life/code-buddy/#app" }
+            ],
+            "proficiencyLevel": "Beginner"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "TokenDance", "item": "https://tokendance.life/" },
+              { "@type": "ListItem", "position": 2, "name": "Code Buddy", "item": "https://tokendance.life/code-buddy/" },
+              { "@type": "ListItem", "position": 3, "name": "Claude Code usage and cost", "item": "https://tokendance.life/code-buddy/claude-code-usage/" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://tokendance.life/code-buddy/claude-code-usage/#faq",
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I see how many tokens Claude Code has used?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Run /usage at the Claude Code prompt. The Session block shows the current session's estimated cost, duration and tokens by model (input, output, cache read, cache write). On Pro, Max and other subscription plans the same screen also shows plan usage bars. The totals reset when /clear starts a new session."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I check my remaining Codex limits?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Run /status in Codex to see how much is left of the 5-hour and weekly usage windows. Code Buddy for Mac shows the same two Codex limits, with their reset times, in the menu bar panel."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I see Claude Code spend per day or per month?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "/usage only covers the current session. To total several days, use a tool that reads the session logs Claude Code keeps on your Mac, such as the ccusage command-line tool or Code Buddy, a free menu bar app that shows spend, tokens, requests and cache hit rate for today, 7 days and 30 days, split by Claude Code, Codex and Grok."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the Claude Code cost figure what I will be billed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Claude Code computes it locally from token counts at list price, so it is an estimate. On a Pro or Max subscription your usage is included in the plan, and the figure only shows what the same tokens would cost on the API."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg?v=20261022b" width="22" height="22" alt="" />TokenDance
+        </a>
+        <a class="lang" href="/zh/code-buddy/claude-code-usage/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      </div>
+    </header>
+
+    <main id="main" class="wrap doc">
+      <p class="doc-eyebrow"><a href="/code-buddy/">Code Buddy</a> · Guide</p>
+      <h1>How to check Claude Code and Codex usage, cost and limits</h1>
+      <p class="doc-meta">For Claude Code and Codex on macOS · Updated December 14, 2026</p>
+
+      <div class="guide-answer">
+        <p><strong>Short answer:</strong></p>
+        <ul>
+          <li><strong>Claude Code, this session:</strong> run <code>/usage</code>. The Session block shows estimated cost and tokens by model. Subscribers also see their plan usage bars there.</li>
+          <li><strong>Codex limits:</strong> run <code>/status</code> to see what is left of the 5&#8209;hour and weekly windows.</li>
+          <li><strong>Totals for today, 7 or 30 days, across every session and tool:</strong> use a tracker that reads the logs on your Mac, such as <a href="/code-buddy/">Code Buddy</a> in the menu bar or the <code>ccusage</code> command line tool.</li>
+        </ul>
+      </div>
+
+      <h2 id="claude-usage">Claude Code: the /usage command</h2>
+      <p>Type <code>/usage</code> at the Claude Code prompt and look under <strong>Session</strong>:</p>
+<pre><code>Estimated cost:        $0.55
+Total duration (API):  6m 20s
+Total duration (wall): 6h 33m 10s
+Usage by model:
+   claude-sonnet-4-6:  1.2k input, 5.3k output, 940.0k cache read, 50.0k cache write ($0.55)</code></pre>
+      <ul>
+        <li>The dollar figure is worked out on your Mac from token counts at list price. It is an estimate, not a bill.</li>
+        <li>It covers the current session only. <code>/clear</code> starts a new session at $0.</li>
+        <li>On Pro, Max and other plans, the same screen shows plan usage bars and what is using most of your allowance. Press <code>d</code> or <code>w</code> to switch between the last day and the last week.</li>
+      </ul>
+
+      <h3>Keep it on screen with the status line</h3>
+      <p>Claude Code's status line can show context use and session cost under the prompt all the time. Run <code>/statusline</code> and describe what you want, or see the <a href="https://code.claude.com/docs/en/statusline" rel="noopener">status line docs</a>.</p>
+
+      <h2 id="codex-limits">Codex: the /status command</h2>
+      <p>
+        On a ChatGPT plan, Codex usage is counted against a 5&#8209;hour window and a weekly window. Run <code>/status</code> in the Codex CLI to see the percentage left in each and when they reset.
+      </p>
+
+      <h2 id="history">Daily and monthly totals across sessions</h2>
+      <p>
+        Both tools keep session logs on your Mac (Claude Code under <code>~/.claude</code>, Codex under <code>~/.codex</code>), and that is where longer-term numbers come from. Two ways to read them:
+      </p>
+
+      <h3>Code Buddy (menu bar app)</h3>
+      <p><a href="/code-buddy/">Code Buddy</a> is a free Mac app that turns those logs into a panel you open from the menu bar:</p>
+      <ul>
+        <li>Spend, tokens, requests and cache hit rate for <strong>today, 7 days and 30 days</strong>, split by Claude Code, Codex and Grok.</li>
+        <li>Every open session with how full its <strong>context window</strong> is, with a warning before it runs out.</li>
+        <li>What is left of <strong>Codex's 5&#8209;hour and weekly limits</strong> and when they reset.</li>
+        <li>A face that shows whether each agent is working, <a href="/code-buddy/claude-code-notifications/">waiting for your approval</a> or done.</li>
+        <li>Read-only and offline: no network access, no account, no data collected.</li>
+      </ul>
+      <div class="doc-cta">
+        <a class="btn btn-dark" href="https://apps.apple.com/app/code-buddy-agent-status/id6825784479" rel="noopener" target="_blank">Get Code Buddy for Mac</a>
+        <span>Free on the Mac App Store · macOS 14 or later</span>
+      </div>
+
+      <h3>ccusage (command line)</h3>
+      <p>If you prefer the terminal, the open source <code>ccusage</code> tool prints daily and monthly reports from the same Claude Code logs:</p>
+<pre><code>npx ccusage@latest daily</code></pre>
+
+      <h2 id="compare">Side by side</h2>
+      <div class="guide-table-wrap">
+        <table>
+          <thead><tr><th></th><th>/usage</th><th>Codex /status</th><th>ccusage</th><th>Code Buddy</th></tr></thead>
+          <tbody>
+            <tr><td>Where</td><td>Inside Claude Code</td><td>Inside Codex</td><td>Terminal</td><td>Menu bar</td></tr>
+            <tr><td>Time range</td><td>Current session (plan bars: day/week)</td><td>Current windows</td><td>Daily, monthly</td><td>Today, 7 days, 30 days</td></tr>
+            <tr><td>Tools covered</td><td>Claude Code</td><td>Codex</td><td>Claude Code</td><td>Claude Code, Codex, Grok (Cursor: status only)</td></tr>
+            <tr><td>Codex 5&#8209;hour / weekly left</td><td>–</td><td>Yes</td><td>–</td><td>Yes</td></tr>
+            <tr><td>Context window use</td><td>Via <code>/context</code></td><td>–</td><td>–</td><td>Every open session</td></tr>
+            <tr><td>Agent status</td><td>–</td><td>–</td><td>–</td><td>Working, waiting, done</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="faq">Common questions</h2>
+      <h3>Why doesn't the estimate match my invoice?</h3>
+      <p>Every local figure, in Claude Code and in Code Buddy, is calculated from public API list prices. Contracted rates, plan allowances and credits are not visible on your Mac. On a Pro or Max subscription, read the number as "what this would cost on the API".</p>
+
+      <h3>Can I see Claude Code's plan limits in the menu bar?</h3>
+      <p>Claude Code does not save its plan limits in local files, so apps that only read your logs cannot show them. Code Buddy links to Claude's usage page for those and shows Codex's limits directly.</p>
+
+      <h3>Does Cursor usage show up?</h3>
+      <p>Cursor keeps no token counts on your Mac, so local tools can show its status but not its spend.</p>
+
+      <div class="guide-related">
+        <h2>Related</h2>
+        <ul>
+          <li><a href="/code-buddy/claude-code-notifications/">How to get notified when Claude Code needs approval or is done</a></li>
+          <li><a href="/code-buddy/">Code Buddy: agent status in your Mac menu bar</a></li>
+          <li><a href="https://code.claude.com/docs/en/costs" rel="noopener">Claude Code docs: Manage costs effectively</a></li>
+        </ul>
+      </div>
+
+      <p class="doc-fine">
+        Code Buddy is made by an independent developer and is not affiliated with Anthropic, OpenAI, xAI or Anysphere. ccusage is an independent open source project. Claude Code is a trademark of Anthropic, Codex of OpenAI, Grok of xAI and Cursor of Anysphere.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="wordmark" aria-label="TokenDance">TokenDance</p>
+        <div class="footer-row">
+          <span>© 2026 TokenDance · Tony</span>
+          <span><a href="/code-buddy/">Code Buddy</a> · <a href="/code-buddy/claude-code-notifications/">Notifications guide</a> · <a href="mailto:tonybingpoon@gmail.com">tonybingpoon@gmail.com</a></span>
+        </div>
+      </div>
+    </footer>
+    <script src="/analytics.js?v=20261022"></script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b91ff1dcc4a41f580444839873ea623"}'></script>
+  </body>
+</html>

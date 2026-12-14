@@ -9,6 +9,21 @@
 - [Code Buddy](https://tokendance.life/code-buddy/): a menu bar buddy for AI coding agents (Claude Code, Codex, Grok and Cursor) on the Mac (macOS 14+), published as Code Buddy – Agent Status. Its face shows whether the agent is working, waiting for your approval or done, and the panel shows token usage and estimated spend. Runs locally with no network access and collects no data. Free on the Mac App Store. [Mac App Store](https://apps.apple.com/app/code-buddy-agent-status/id6825784479) · [Help](https://tokendance.life/code-buddy/) · [Privacy policy](https://tokendance.life/code-buddy/privacy.html)
 - [Speechless](https://tokendance.life/speechless/): voice typing for Mac (macOS 14+, free, notarized, [direct download](https://tokendance.life/speechless/#mac)) and iPhone (iOS 17+, published as Speechless: Voice Keyboard once the App Store approves it; it has been submitted). Hold, talk, let go, and the text goes in where the cursor is. It works with the AI service you bring (OpenRouter by default, or OpenAI, Alibaba Cloud Model Studio, Volcengine Ark, SiliconFlow or another OpenAI-compatible service) with your own API key; what you say goes to the services you added and agreed to. The developer provides no AI service and runs no server. ABC typing works offline and isn't stored, logged or sent. [Help](https://tokendance.life/speechless/#help) · [Privacy policy](https://tokendance.life/speechless/privacy.html)
 
+## Guides
+
+- [Get notified when Claude Code needs approval or is done (Mac)](https://tokendance.life/code-buddy/claude-code-notifications/): copy-paste Notification and Stop hooks for ~/.claude/settings.json that show a macOS notification on permission prompts and finished turns, why osascript notifications may not appear (Script Editor permission), and how a menu bar status app compares.
+- [How to check Claude Code and Codex token usage, cost and limits](https://tokendance.life/code-buddy/claude-code-usage/): /usage for Claude Code session cost and tokens, /status for Codex's 5-hour and weekly limits, the status line, and daily, 7-day and 30-day totals across sessions with Code Buddy or ccusage.
+- 中文版：[Claude Code 通知提醒](https://tokendance.life/zh/code-buddy/claude-code-notifications/) · [Claude Code 和 Codex 用量、花费、额度](https://tokendance.life/zh/code-buddy/claude-code-usage/)
+
+## Code Buddy facts
+
+- Name on the Mac App Store: Code Buddy – Agent Status. Price: free. Requires macOS 14 or later.
+- Works with Claude Code (terminal, desktop app, VS Code extension), Codex (CLI, desktop app, IDE extension), Grok and Cursor running on the same Mac. Cloud sessions are not shown.
+- Face states: working, waiting (needs your approval), done, error, idle, asleep. With several agents running, it shows the one that needs you most.
+- Usage panel: spend at public API prices, tokens, requests and cache hit rate for today, 7 days and 30 days, split by tool; context use for every open session; Codex 5-hour and weekly limits left. Cursor shows status only.
+- Privacy: reads only the folders you grant (~/.claude, ~/.codex, ~/.grok, ~/.cursor), read-only, App Sandbox with no network access, no analytics, no account.
+- Made by an independent developer (Tony, TokenDance); not affiliated with Anthropic, OpenAI, xAI or Anysphere.
+
 ## Site
 
 - [English home](https://tokendance.life/)

@@ -16,17 +16,45 @@
   </url>
   <url>
     <loc>https://tokendance.life/code-buddy/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tokendance.life/code-buddy/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tokendance.life/zh/code-buddy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tokendance.life/code-buddy/" />
   </url>
   <url>
     <loc>https://tokendance.life/zh/code-buddy/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tokendance.life/code-buddy/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tokendance.life/zh/code-buddy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tokendance.life/code-buddy/" />
+  </url>
+  <url>
+    <loc>https://tokendance.life/code-buddy/claude-code-notifications/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tokendance.life/code-buddy/claude-code-notifications/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tokendance.life/zh/code-buddy/claude-code-notifications/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tokendance.life/code-buddy/claude-code-notifications/" />
+  </url>
+  <url>
+    <loc>https://tokendance.life/zh/code-buddy/claude-code-notifications/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tokendance.life/code-buddy/claude-code-notifications/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tokendance.life/zh/code-buddy/claude-code-notifications/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tokendance.life/code-buddy/claude-code-notifications/" />
+  </url>
+  <url>
+    <loc>https://tokendance.life/code-buddy/claude-code-usage/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tokendance.life/code-buddy/claude-code-usage/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tokendance.life/zh/code-buddy/claude-code-usage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tokendance.life/code-buddy/claude-code-usage/" />
+  </url>
+  <url>
+    <loc>https://tokendance.life/zh/code-buddy/claude-code-usage/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tokendance.life/code-buddy/claude-code-usage/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tokendance.life/zh/code-buddy/claude-code-usage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tokendance.life/code-buddy/claude-code-usage/" />
   </url>
   <url>
     <loc>https://tokendance.life/code-buddy/privacy.html</loc>

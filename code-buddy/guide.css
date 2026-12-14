@@ -1,0 +1,67 @@
+/* Guide pages under /code-buddy/ (how-to articles). Builds on .doc in /styles.css. */
+.doc .guide-answer {
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-left: 4px solid #ff7a1a;
+  border-radius: 0 14px 14px 0;
+  background: var(--soft);
+}
+
+.doc .guide-answer p:first-child {
+  margin-top: 0;
+}
+
+.doc pre {
+  margin-top: 12px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #16161a;
+  color: #e9e9ee;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.doc pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.doc .guide-table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.doc th,
+.doc td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.doc .guide-related {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}

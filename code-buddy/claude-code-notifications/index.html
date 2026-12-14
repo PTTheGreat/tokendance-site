@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Get notified when Claude Code needs approval or is done (Mac)</title>
+    <meta
+      name="description"
+      content="Two ways to know when Claude Code is waiting for your permission or has finished on a Mac: a Notification and Stop hook in ~/.claude/settings.json (copy-paste JSON), or a menu bar status app for Claude Code, Codex, Grok and Cursor."
+    />
+    <meta name="author" content="Tony" />
+    <meta name="robots" content="index, follow, max-snippet:-1" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://tokendance.life/code-buddy/claude-code-notifications/" />
+    <link rel="alternate" hreflang="en" href="https://tokendance.life/code-buddy/claude-code-notifications/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://tokendance.life/zh/code-buddy/claude-code-notifications/" />
+    <link rel="alternate" hreflang="x-default" href="https://tokendance.life/code-buddy/claude-code-notifications/" />
+    <link rel="icon" type="image/svg+xml" href="/assets/apps/code-buddy-icon.svg?v=20261103b" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261022b" />
+    <link rel="stylesheet" href="/styles.css?v=20261125a" />
+    <link rel="stylesheet" href="/code-buddy/guide.css?v=20261214a" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="TokenDance" />
+    <meta property="og:url" content="https://tokendance.life/code-buddy/claude-code-notifications/" />
+    <meta property="og:title" content="Get notified when Claude Code needs approval or is done (Mac)" />
+    <meta property="og:description" content="Copy-paste hooks for a macOS notification when Claude Code asks for permission or finishes, plus a menu bar face that shows it at a glance." />
+    <meta property="og:image" content="https://tokendance.life/assets/og-tokendance.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="article:modified_time" content="2026-12-14" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Get notified when Claude Code needs approval or is done (Mac)" />
+    <meta name="twitter:description" content="Copy-paste hooks for a macOS notification when Claude Code asks for permission or finishes, plus a menu bar face that shows it at a glance." />
+    <meta name="twitter:image" content="https://tokendance.life/assets/og-tokendance.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://tokendance.life/#organization",
+            "name": "TokenDance",
+            "url": "https://tokendance.life/",
+            "email": "tonybingpoon@gmail.com"
+          },
+          {
+            "@type": "TechArticle",
+            "@id": "https://tokendance.life/code-buddy/claude-code-notifications/#article",
+            "headline": "How to get notified when Claude Code needs approval or is done on a Mac",
+            "description": "Set up a macOS notification for Claude Code permission prompts and finished turns with Notification and Stop hooks, or watch every agent's status from the menu bar with Code Buddy.",
+            "url": "https://tokendance.life/code-buddy/claude-code-notifications/",
+            "mainEntityOfPage": "https://tokendance.life/code-buddy/claude-code-notifications/",
+            "inLanguage": "en",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": { "@type": "Person", "name": "Tony", "url": "https://tokendance.life/" },
+            "publisher": { "@id": "https://tokendance.life/#organization" },
+            "about": [
+              { "@type": "Thing", "name": "Claude Code" },
+              { "@id": "https://tokendance.life/code-buddy/#app" }
+            ],
+            "proficiencyLevel": "Beginner"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "TokenDance", "item": "https://tokendance.life/" },
+              { "@type": "ListItem", "position": 2, "name": "Code Buddy", "item": "https://tokendance.life/code-buddy/" },
+              { "@type": "ListItem", "position": 3, "name": "Claude Code notifications", "item": "https://tokendance.life/code-buddy/claude-code-notifications/" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://tokendance.life/code-buddy/claude-code-notifications/#faq",
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I get a notification when Claude Code needs permission?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add a Notification hook to ~/.claude/settings.json whose command runs osascript -e 'display notification \"Claude Code needs your attention\" with title \"Claude Code\"'. Claude Code fires the Notification event when it is waiting for your permission (permission_prompt) or has been idle for about a minute after replying (idle_prompt)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get notified when Claude Code finishes a task?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add a Stop hook to ~/.claude/settings.json. Claude Code runs it every time Claude finishes responding, so an osascript notification or a sound like afplay /System/Library/Sounds/Glass.aiff tells you the turn is done."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does the osascript notification not appear?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "osascript notifications come from Script Editor. Run osascript -e 'display notification \"test\"' once in Terminal, then open System Settings > Notifications > Script Editor and turn on Allow Notifications."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there a way to see whether Claude Code is waiting without setting up hooks?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Code Buddy, a free Mac menu bar app, reads Claude Code's local session files and shows a face that changes to Waiting when a permission prompt appears and to Done when the turn ends. It also covers Codex, Grok and Cursor, runs offline and needs no setup beyond granting read access to ~/.claude."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg?v=20261022b" width="22" height="22" alt="" />TokenDance
+        </a>
+        <a class="lang" href="/zh/code-buddy/claude-code-notifications/" hreflang="zh-CN" lang="zh-CN">中文</a>
+      </div>
+    </header>
+
+    <main id="main" class="wrap doc">
+      <p class="doc-eyebrow"><a href="/code-buddy/">Code Buddy</a> · Guide</p>
+      <h1>How to get notified when Claude Code needs you</h1>
+      <p class="doc-meta">For Claude Code on macOS · Updated December 14, 2026</p>
+
+      <div class="guide-answer">
+        <p><strong>Short answer:</strong> on a Mac there are two good ways to stop watching the terminal.</p>
+        <ol>
+          <li><strong>Hooks (built into Claude Code, free):</strong> add a <code>Notification</code> hook and a <code>Stop</code> hook to <code>~/.claude/settings.json</code> that run <code>osascript</code>. You get a macOS notification when Claude asks for permission and when it finishes.</li>
+          <li><strong>A menu bar status app:</strong> <a href="/code-buddy/">Code Buddy</a> shows a face in the menu bar that turns to <em>Waiting</em> or <em>Done</em> for Claude Code, Codex, Grok and Cursor, with nothing to configure.</li>
+        </ol>
+      </div>
+
+      <h2 id="hooks">Option 1: Notification hook in settings.json</h2>
+      <p>
+        Claude Code fires a <code>Notification</code> event when it is waiting for your input or permission. A hook is a shell command Claude Code runs at that moment.
+        Open <code>~/.claude/settings.json</code> (create it if it does not exist) and add:
+      </p>
+<pre><code>{
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"Claude Code needs your attention\" with title \"Claude Code\"'"
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+      <p>If your file already has a <code>hooks</code> key, add <code>Notification</code> next to the events already there instead of replacing the whole object. New sessions pick up the change.</p>
+
+      <h3>Only alert on permission prompts</h3>
+      <p>The <code>matcher</code> filters by notification type. An empty matcher fires on all of them. The two you will care about most:</p>
+      <div class="guide-table-wrap">
+        <table>
+          <thead><tr><th>Matcher</th><th>When it fires</th></tr></thead>
+          <tbody>
+            <tr><td><code>permission_prompt</code></td><td>Claude wants to run a tool and needs your approval</td></tr>
+            <tr><td><code>idle_prompt</code></td><td>Claude finished replying about 60 seconds ago and you have not typed since</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Set <code>"matcher": "permission_prompt"</code> to be told only when an approval is blocking the agent.</p>
+
+      <h3>Get told the moment a turn is done</h3>
+      <p><code>idle_prompt</code> waits about a minute. For an alert as soon as Claude stops, add a <code>Stop</code> hook, which runs every time Claude finishes responding:</p>
+<pre><code>{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Glass.aiff"
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+      <p>Swap the sound for the same <code>osascript</code> line as above if you would rather see a banner.</p>
+
+      <h3>If no notification appears</h3>
+      <p>
+        <code>osascript</code> notifications come from the built-in Script Editor app, and macOS does not ask for permission on its own. Run this once in Terminal:
+      </p>
+<pre><code>osascript -e 'display notification "test"'</code></pre>
+      <p>Then open <strong>System Settings → Notifications → Script Editor</strong>, turn on <strong>Allow Notifications</strong>, and run the command again.</p>
+
+      <h2 id="menu-bar">Option 2: a status face in the menu bar</h2>
+      <p>
+        Notifications are easy to miss or dismiss, and they say nothing while the agent is still working.
+        <a href="/code-buddy/">Code Buddy</a> is a free Mac menu bar app that keeps the state on screen all the time: a small face that is busy while the agent works,
+        looks at you when it is <em>waiting for your approval</em>, and smiles when it is <em>done</em>.
+      </p>
+      <ul>
+        <li>Works with Claude Code (terminal, desktop app and VS Code extension), Codex, Grok and Cursor.</li>
+        <li>With several agents running, the face shows the one that needs you most, and the panel lists every session.</li>
+        <li>No hooks needed: recent versions of Claude Code note permission prompts in their session files, and Code Buddy picks them up within a few seconds. Optional <a href="/code-buddy/#help">Precise Status</a> hooks make it instant.</li>
+        <li>Read-only and offline. It has no network access and collects no data.</li>
+      </ul>
+      <div class="doc-cta">
+        <a class="btn btn-dark" href="https://apps.apple.com/app/code-buddy-agent-status/id6825784479" rel="noopener" target="_blank">Get Code Buddy for Mac</a>
+        <span>Free on the Mac App Store · macOS 14 or later</span>
+      </div>
+
+      <h2 id="compare">Which one should I use?</h2>
+      <div class="guide-table-wrap">
+        <table>
+          <thead><tr><th></th><th>Hooks + osascript</th><th>Code Buddy</th></tr></thead>
+          <tbody>
+            <tr><td>Setup</td><td>Edit settings.json, allow Script Editor notifications</td><td>Install, grant read access to <code>~/.claude</code></td></tr>
+            <tr><td>Waiting for permission</td><td>Banner (<code>permission_prompt</code>)</td><td>Face changes to Waiting</td></tr>
+            <tr><td>Turn finished</td><td>Sound or banner (<code>Stop</code>)</td><td>Face changes to Done</td></tr>
+            <tr><td>Still working?</td><td>No signal</td><td>Visible all the time</td></tr>
+            <tr><td>Codex, Grok, Cursor</td><td>Claude Code only</td><td>All four</td></tr>
+            <tr><td>Token use and spend</td><td>No</td><td>Yes, see <a href="/code-buddy/claude-code-usage/">usage guide</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>They also work together: keep a <code>permission_prompt</code> banner for when you are in another app, and glance at the menu bar the rest of the time.</p>
+
+      <h2 id="faq">Common questions</h2>
+      <h3>Does the hook work in the VS Code extension?</h3>
+      <p>Hooks live in <code>~/.claude/settings.json</code>, the user settings file Claude Code reads on your Mac, so they apply to the sessions it runs there, not only the terminal.</p>
+
+      <h3>What about Codex?</h3>
+      <p>Codex can run a program you choose when a turn completes, set with <code>notify</code> in <code>~/.codex/config.toml</code>. Code Buddy shows Codex's working, waiting and done states without any setup.</p>
+
+      <h3>Do hooks send anything online?</h3>
+      <p>Only if the command you write does. <code>osascript</code> and <code>afplay</code> run locally.</p>
+
+      <div class="guide-related">
+        <h2>Related</h2>
+        <ul>
+          <li><a href="/code-buddy/claude-code-usage/">How to check Claude Code and Codex token usage, cost and limits</a></li>
+          <li><a href="/code-buddy/">Code Buddy: agent status in your Mac menu bar</a></li>
+          <li><a href="https://code.claude.com/docs/en/hooks-guide" rel="noopener">Claude Code docs: Automate actions with hooks</a></li>
+        </ul>
+      </div>
+
+      <p class="doc-fine">
+        Code Buddy is made by an independent developer and is not affiliated with Anthropic, OpenAI, xAI or Anysphere. Claude Code is a trademark of Anthropic, Codex of OpenAI, Grok of xAI and Cursor of Anysphere.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="wordmark" aria-label="TokenDance">TokenDance</p>
+        <div class="footer-row">
+          <span>© 2026 TokenDance · Tony</span>
+          <span><a href="/code-buddy/">Code Buddy</a> · <a href="/code-buddy/claude-code-usage/">Usage guide</a> · <a href="mailto:tonybingpoon@gmail.com">tonybingpoon@gmail.com</a></span>
+        </div>
+      </div>
+    </footer>
+    <script src="/analytics.js?v=20261022"></script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b91ff1dcc4a41f580444839873ea623"}'></script>
+  </body>
+</html>

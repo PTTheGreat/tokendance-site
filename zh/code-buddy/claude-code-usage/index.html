@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>怎么查看 Claude Code 和 Codex 的 token 用量、花费和额度</title>
+    <meta
+      name="description"
+      content="Claude Code 的 token 用量和预估花费在哪看（/usage、状态栏），Codex 的 5 小时和每周额度怎么查（/status），以及在 Mac 上按今天、7 天、30 天统计所有会话的用量，包括菜单栏用量追踪工具。"
+    />
+    <meta name="author" content="Tony" />
+    <meta name="robots" content="index, follow, max-snippet:-1" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://tokendance.life/zh/code-buddy/claude-code-usage/" />
+    <link rel="alternate" hreflang="en" href="https://tokendance.life/code-buddy/claude-code-usage/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://tokendance.life/zh/code-buddy/claude-code-usage/" />
+    <link rel="alternate" hreflang="x-default" href="https://tokendance.life/code-buddy/claude-code-usage/" />
+    <link rel="icon" type="image/svg+xml" href="/assets/apps/code-buddy-icon.svg?v=20261103b" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261022b" />
+    <link rel="stylesheet" href="/styles.css?v=20261125a" />
+    <link rel="stylesheet" href="/code-buddy/guide.css?v=20261214a" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="TokenDance" />
+    <meta property="og:url" content="https://tokendance.life/zh/code-buddy/claude-code-usage/" />
+    <meta property="og:title" content="怎么查看 Claude Code 和 Codex 的 token 用量、花费和额度" />
+    <meta property="og:description" content="/usage、/status、状态栏，以及在菜单栏看今天、7 天、30 天 AI 编程花费的小工具。" />
+    <meta property="og:image" content="https://tokendance.life/assets/og-tokendance.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="article:modified_time" content="2026-12-14" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="怎么查看 Claude Code 和 Codex 的 token 用量、花费和额度" />
+    <meta name="twitter:description" content="/usage、/status、状态栏，以及在菜单栏看今天、7 天、30 天 AI 编程花费的小工具。" />
+    <meta name="twitter:image" content="https://tokendance.life/assets/og-tokendance.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://tokendance.life/#organization",
+            "name": "TokenDance",
+            "url": "https://tokendance.life/",
+            "email": "tonybingpoon@gmail.com"
+          },
+          {
+            "@type": "TechArticle",
+            "@id": "https://tokendance.life/zh/code-buddy/claude-code-usage/#article",
+            "headline": "怎么查看 Claude Code 和 Codex 的 token 用量、花费和额度",
+            "description": "用 /usage 和状态栏看 Claude Code 的 token 用量和预估花费，用 /status 看 Codex 额度，用菜单栏工具按今天、7 天、30 天汇总所有会话。",
+            "url": "https://tokendance.life/zh/code-buddy/claude-code-usage/",
+            "mainEntityOfPage": "https://tokendance.life/zh/code-buddy/claude-code-usage/",
+            "inLanguage": "zh-CN",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": { "@type": "Person", "name": "Tony", "url": "https://tokendance.life/zh/" },
+            "publisher": { "@id": "https://tokendance.life/#organization" },
+            "about": [
+              { "@type": "Thing", "name": "Claude Code" },
+              { "@type": "Thing", "name": "Codex" },
+              { "@id": "https://tokendance.life/code-buddy/#app" }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "TokenDance", "item": "https://tokendance.life/zh/" },
+              { "@type": "ListItem", "position": 2, "name": "Code Buddy", "item": "https://tokendance.life/zh/code-buddy/" },
+              { "@type": "ListItem", "position": 3, "name": "Claude Code 用量和花费", "item": "https://tokendance.life/zh/code-buddy/claude-code-usage/" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://tokendance.life/zh/code-buddy/claude-code-usage/#faq",
+            "inLanguage": "zh-CN",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "怎么看 Claude Code 用了多少 token？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "在 Claude Code 里输入 /usage，Session 一栏会显示当前会话的预估花费、时长，以及按模型分的 token（输入、输出、缓存读、缓存写）。Pro、Max 等订阅用户在同一页还能看到套餐用量条。/clear 开新会话后这些数字会清零。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Codex 的剩余额度怎么查？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "在 Codex 里输入 /status，可以看到 5 小时窗口和每周窗口各还剩多少、什么时候重置。Mac 上的 Code Buddy 也会在菜单栏面板里显示这两个额度和重置时间。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "怎么按天或按月看 Claude Code 花了多少钱？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "/usage 只算当前会话。要跨会话汇总，需要读取 Claude Code 存在本机的会话日志的工具，比如命令行工具 ccusage，或者免费的菜单栏 App Code Buddy，它按今天、7 天、30 天显示花费、token、请求数和缓存命中率，并按 Claude Code、Codex、Grok 分开。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Claude Code 显示的花费就是账单吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不是。这个数字是 Claude Code 在本机按 token 数和官方 API 标价算出来的估算。Pro、Max 订阅的用量包含在套餐里，这个数字只表示同样的 token 按 API 计费大概多少钱。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc-page">
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/zh/">
+          <img src="/favicon.svg?v=20261022b" width="22" height="22" alt="" />TokenDance
+        </a>
+        <a class="lang" href="/code-buddy/claude-code-usage/" hreflang="en" lang="en">EN</a>
+      </div>
+    </header>
+
+    <main id="main" class="wrap doc">
+      <p class="doc-eyebrow"><a href="/zh/code-buddy/">Code Buddy</a> · 教程</p>
+      <h1>怎么查看 Claude Code 和 Codex 的用量、花费和额度</h1>
+      <p class="doc-meta">适用于 macOS 上的 Claude Code 和 Codex · 更新于 2026 年 12 月 14 日</p>
+
+      <div class="guide-answer">
+        <p><strong>简单说：</strong></p>
+        <ul>
+          <li><strong>Claude Code 当前会话：</strong>输入 <code>/usage</code>，Session 一栏有预估花费和按模型分的 token。订阅用户在同一页还能看到套餐用量条。</li>
+          <li><strong>Codex 额度：</strong>输入 <code>/status</code>，看 5 小时和每周窗口各还剩多少。</li>
+          <li><strong>今天、7 天、30 天，跨会话、跨工具的总数：</strong>用读取本机日志的工具，比如菜单栏里的 <a href="/zh/code-buddy/">Code Buddy</a>，或者命令行工具 <code>ccusage</code>。</li>
+        </ul>
+      </div>
+
+      <h2 id="claude-usage">Claude Code：/usage 命令</h2>
+      <p>在 Claude Code 里输入 <code>/usage</code>，看 <strong>Session</strong> 一栏：</p>
+<pre><code>Estimated cost:        $0.55
+Total duration (API):  6m 20s
+Total duration (wall): 6h 33m 10s
+Usage by model:
+   claude-sonnet-4-6:  1.2k input, 5.3k output, 940.0k cache read, 50.0k cache write ($0.55)</code></pre>
+      <ul>
+        <li>金额是在本机按 token 数和 API 标价算的，是估算，不是账单。</li>
+        <li>只算当前会话。<code>/clear</code> 开新会话后从 $0 重新算。</li>
+        <li>Pro、Max 等套餐用户在同一页能看到套餐用量条，以及哪些东西最耗额度。按 <code>d</code> 或 <code>w</code> 在最近一天和最近一周之间切换。</li>
+      </ul>
+
+      <h3>用状态栏一直显示</h3>
+      <p>Claude Code 的状态栏可以在输入框下方一直显示上下文占用和会话花费。输入 <code>/statusline</code> 说出你想看什么，或者看<a href="https://code.claude.com/docs/en/statusline" rel="noopener">状态栏文档</a>。</p>
+
+      <h2 id="codex-limits">Codex：/status 命令</h2>
+      <p>用 ChatGPT 套餐登录时，Codex 的用量按 5 小时窗口和每周窗口计算。在 Codex CLI 里输入 <code>/status</code>，能看到每个窗口剩下的百分比和重置时间。</p>
+
+      <h2 id="history">跨会话按天、按月汇总</h2>
+      <p>两个工具都会把会话日志存在你的 Mac 上（Claude Code 在 <code>~/.claude</code>，Codex 在 <code>~/.codex</code>），长期的数字都从这里来。有两种读法：</p>
+
+      <h3>Code Buddy（菜单栏 App）</h3>
+      <p><a href="/zh/code-buddy/">Code Buddy</a> 是一个免费的 Mac App，把这些日志变成菜单栏里点开就能看的面板：</p>
+      <ul>
+        <li><strong>今天、7 天、30 天</strong>的花费、token、请求数和缓存命中率，按 Claude Code、Codex、Grok 分开。</li>
+        <li>每个打开的会话的<strong>上下文占用</strong>，快满之前提醒你。</li>
+        <li><strong>Codex 5 小时和每周额度</strong>还剩多少、什么时候重置。</li>
+        <li>一张小脸显示每个 agent 是在干活、<a href="/zh/code-buddy/claude-code-notifications/">等你授权</a>还是做完了。</li>
+        <li>只读、离线：没有网络权限，不用注册，不收集任何数据。</li>
+      </ul>
+      <div class="doc-cta">
+        <a class="btn btn-dark" href="https://apps.apple.com/app/code-buddy-agent-status/id6825784479" rel="noopener" target="_blank">在 Mac App Store 免费下载</a>
+        <span>需要 macOS 14 或更高版本</span>
+      </div>
+
+      <h3>ccusage（命令行）</h3>
+      <p>喜欢在终端里看的话，开源工具 <code>ccusage</code> 可以从同一份 Claude Code 日志里出日报、月报：</p>
+<pre><code>npx ccusage@latest daily</code></pre>
+
+      <h2 id="compare">对比</h2>
+      <div class="guide-table-wrap">
+        <table>
+          <thead><tr><th></th><th>/usage</th><th>Codex /status</th><th>ccusage</th><th>Code Buddy</th></tr></thead>
+          <tbody>
+            <tr><td>在哪看</td><td>Claude Code 里</td><td>Codex 里</td><td>终端</td><td>菜单栏</td></tr>
+            <tr><td>时间范围</td><td>当前会话（套餐用量条：天/周）</td><td>当前窗口</td><td>按天、按月</td><td>今天、7 天、30 天</td></tr>
+            <tr><td>覆盖的工具</td><td>Claude Code</td><td>Codex</td><td>Claude Code</td><td>Claude Code、Codex、Grok（Cursor 只显示状态）</td></tr>
+            <tr><td>Codex 5 小时/每周剩余</td><td>–</td><td>有</td><td>–</td><td>有</td></tr>
+            <tr><td>上下文占用</td><td>用 <code>/context</code></td><td>–</td><td>–</td><td>每个打开的会话</td></tr>
+            <tr><td>agent 状态</td><td>–</td><td>–</td><td>–</td><td>干活、等你、完成</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="faq">常见问题</h2>
+      <h3>估算为什么和账单对不上？</h3>
+      <p>本机能算出的数字，不管是 Claude Code 自己的还是 Code Buddy 的，都是按官方 API 标价算的。合同价、套餐额度和赠送额度在本机都看不到。如果你用的是 Pro 或 Max 订阅，把它理解成“这些用量按 API 计费大约多少钱”。</p>
+
+      <h3>菜单栏能看 Claude Code 的套餐额度吗？</h3>
+      <p>Claude Code 不会把套餐额度存到本地文件里，只读日志的工具都拿不到。Code Buddy 会给出 Claude 用量页的链接，Codex 的额度则直接显示。</p>
+
+      <h3>Cursor 的用量能看到吗？</h3>
+      <p>Cursor 不在本机记录 token 数，所以本地工具只能显示它的状态，看不到花费。</p>
+
+      <div class="guide-related">
+        <h2>相关阅读</h2>
+        <ul>
+          <li><a href="/zh/code-buddy/claude-code-notifications/">Claude Code 等你授权或跑完了，怎么第一时间知道</a></li>
+          <li><a href="/zh/code-buddy/">Code Buddy：在 Mac 菜单栏看 AI 编程助手的状态</a></li>
+          <li><a href="https://code.claude.com/docs/en/costs" rel="noopener">Claude Code 官方文档：管理成本</a></li>
+        </ul>
+      </div>
+
+      <p class="doc-fine">
+        Code Buddy 由独立开发者制作，与 Anthropic、OpenAI、xAI、Anysphere 没有关联。ccusage 是独立的开源项目。Claude Code 是 Anthropic 的商标，Codex 是 OpenAI 的商标，Grok 是 xAI 的商标，Cursor 是 Anysphere 的商标。
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="wordmark" aria-label="TokenDance">TokenDance</p>
+        <div class="footer-row">
+          <span>© 2026 TokenDance · Tony</span>
+          <span><a href="/zh/code-buddy/">Code Buddy</a> · <a href="/zh/code-buddy/claude-code-notifications/">通知教程</a> · <a href="mailto:tonybingpoon@gmail.com">tonybingpoon@gmail.com</a></span>
+        </div>
+      </div>
+    </footer>
+    <script src="/analytics.js?v=20261022"></script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4b91ff1dcc4a41f580444839873ea623"}'></script>
+  </body>
+</html>
